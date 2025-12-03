@@ -1,0 +1,7 @@
+flask
+requests
+wtforms
+psutil
+numpy
+flask_wtf
+bokeh

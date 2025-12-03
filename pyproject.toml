@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Aggrescan3D"
+version = "1.1.0"
+description = "Aggrescan3D - protein aggregation analysis standalone application"
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+authors = [
+    { name = "Laboratory of Computational Biology" }
+]
+dependencies = [
+    "numpy",
+    "matplotlib>=2.0",
+    "requests",
+]
+
+[project.urls]
+Homepage = "https://bitbucket.org/lcbio/aggrescan3d"
+
+[project.scripts]
+aggrescan = "aggrescan.__main__:run_program"
+a3d_server = "a3d_gui.run_server:run_server"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["aggrescan", "aggrescan.*", "a3d_gui", "a3d_gui.*"]
+
+[tool.setuptools.package-data]
+aggrescan = [
+    "data/*",
+    "data/matrices/*",
+    "data/freesasa-2.0.1/src/freesasa",
+]
+a3d_gui = ["**/*"]
